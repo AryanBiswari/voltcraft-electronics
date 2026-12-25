@@ -95,7 +95,7 @@ export async function apiRegister(payload: {
   phone: string;
   email?: string;
   password: string;
-  otp: string;
+  otp?: string;
 }): Promise<CustomerUser> {
   const res = await request<{ success: true; data: CustomerUser }>('/auth/register', {
     method: 'POST',

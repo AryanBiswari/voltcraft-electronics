@@ -27,7 +27,7 @@ interface AuthContextValue {
     phone: string;
     email?: string;
     password: string;
-    otp: string;
+    otp?: string;
   }) => Promise<CustomerUser>;
   logout: () => Promise<void>;
   sendOtp: (phone: string, purpose: OtpPurpose) => Promise<SendOtpResponse>;
@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       phone: string;
       email?: string;
       password: string;
-      otp: string;
+      otp?: string;
     }) => {
       const created = await apiRegister(payload);
       setUser(created);

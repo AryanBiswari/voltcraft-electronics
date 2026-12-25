@@ -74,7 +74,8 @@ const registerSchema = z.object({
     .string()
     .min(6, 'Password must be at least 6 characters')
     .max(100),
-  otp: otpCodeSchema,
+  // Temporarily optional while OTP verification on registration is disabled
+  otp: otpCodeSchema.optional(),
 });
 
 const loginSchema = z.object({
@@ -261,8 +262,10 @@ router.post('/register', authLimiter, async (req, res, next) => {
       }
     }
 
-    // Verify mobile OTP before creating account
-    await verifyAndConsumeOtp(data.phone, 'REGISTER', data.otp);
+    // OTP verification for registration is temporarily disabled.
+    // To re-enable, require `otp` in registerSchema, uncomment verifyAndConsumeOtp below,
+    // and set is_phone_verified back to TRUE in the INSERT query.
+    // await verifyAndConsumeOtp(data.phone, 'REGISTER', data.otp);
 
     const passwordHash = await bcrypt.hash(data.password, 12);
 
@@ -275,7 +278,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
       created_at: string;
     }>(
       `INSERT INTO users (name, phone, email, password_hash, is_phone_verified, last_login_at)
-       VALUES ($1, $2, $3, $4, TRUE, NOW())
+       VALUES ($1, $2, $3, $4, FALSE, NOW())
        RETURNING id, name, phone, email, is_phone_verified, created_at`,
       [data.name, data.phone, emailNormalized, passwordHash]
     );

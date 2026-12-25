@@ -250,7 +250,7 @@ export function CartPage() {
               </Link>
               {!isAuthenticated && (
                 <p className={styles.continueLink} style={{ cursor: 'default' }}>
-                  Login or mobile-OTP registration required before payment
+                  Login or account registration required before payment
                 </p>
               )}
             </>

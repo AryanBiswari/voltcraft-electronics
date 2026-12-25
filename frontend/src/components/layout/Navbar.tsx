@@ -297,7 +297,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch?: () => void }) {
                     }
                   >
                     <Sparkles size={17} aria-hidden="true" />
-                    <span>Register (Mobile OTP)</span>
+                    <span>Create Account</span>
                   </NavLink>
                 </>
               )}
