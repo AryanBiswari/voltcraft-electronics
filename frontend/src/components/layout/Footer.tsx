@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, Phone, Zap } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Zap } from 'lucide-react';
+import { POLICY_LINKS, STORE_INFO } from '../../data/storeInfo';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -12,12 +13,9 @@ export function Footer() {
               <span className={styles.brandBadge} aria-hidden="true">
                 <Zap size={18} strokeWidth={2.5} />
               </span>
-              <span>VoltCraft Electronics</span>
+              <span>{STORE_INFO.name}</span>
             </div>
-            <p className={styles.tagline}>
-              Your trusted neighborhood store for genuine electronics, laptop &amp; PC upgrades,
-              fast local delivery, and certified repair diagnostics.
-            </p>
+            <p className={styles.tagline}>{STORE_INFO.tagline}</p>
           </div>
 
           <div>
@@ -38,12 +36,6 @@ export function Footer() {
                   Track an Order
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className={styles.heading}>Repair Center</h3>
-            <ul className={styles.linkList}>
               <li>
                 <Link to="/repair" className={styles.link}>
                   Book a Repair
@@ -58,24 +50,47 @@ export function Footer() {
           </div>
 
           <div>
+            <h3 className={styles.heading}>Policies &amp; Info</h3>
+            <ul className={styles.linkList}>
+              {POLICY_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className={styles.link}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h3 className={styles.heading}>Visit Our Shop</h3>
             <p className={styles.contactItem}>
               <MapPin size={16} aria-hidden="true" />
-              <span>Shop 12, Central Market Road, New Delhi 110001</span>
+              <span>{STORE_INFO.shortAddress}</span>
             </p>
             <p className={styles.contactItem}>
               <Phone size={16} aria-hidden="true" />
-              <span>+91 98765 00000</span>
+              <a href={`tel:${STORE_INFO.phoneHref}`} className={styles.contactLink}>
+                {STORE_INFO.phone}
+              </a>
+            </p>
+            <p className={styles.contactItem}>
+              <Mail size={16} aria-hidden="true" />
+              <a href={`mailto:${STORE_INFO.email}`} className={styles.contactLink}>
+                {STORE_INFO.email}
+              </a>
             </p>
             <p className={styles.contactItem}>
               <Clock size={16} aria-hidden="true" />
-              <span>Mon–Sat: 10:00 AM – 8:30 PM</span>
+              <span>{STORE_INFO.hours}</span>
             </p>
           </div>
         </div>
 
         <div className={styles.bottom}>
-          <span>&copy; {new Date().getFullYear()} VoltCraft Electronics. All rights reserved.</span>
+          <span>
+            &copy; {new Date().getFullYear()} {STORE_INFO.name}. All rights reserved.
+          </span>
           <span>Secure payments powered by Razorpay Payment Gateway</span>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
 import { AdminProductsPage } from './pages/admin/AdminProductsPage';
 import { AdminServicesPage } from './pages/admin/AdminServicesPage';
+import { AboutContactPage } from './pages/AboutContactPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
@@ -18,10 +19,14 @@ import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { OrderResultPage } from './pages/OrderResultPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductsPage } from './pages/ProductsPage';
+import { RefundPolicyPage } from './pages/RefundPolicyPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { RepairBookingPage } from './pages/RepairBookingPage';
+import { ShippingPolicyPage } from './pages/ShippingPolicyPage';
+import { TermsPage } from './pages/TermsPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 import { TrackRepairPage } from './pages/TrackRepairPage';
 
@@ -54,6 +59,12 @@ export function App() {
                 <Route path="repair" element={<RepairBookingPage />} />
                 <Route path="track-repair" element={<TrackRepairPage />} />
                 <Route path="track-order" element={<TrackOrderPage />} />
+                <Route path="about" element={<AboutContactPage />} />
+                <Route path="contact" element={<AboutContactPage />} />
+                <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="terms-and-conditions" element={<TermsPage />} />
+                <Route path="refund-policy" element={<RefundPolicyPage />} />
+                <Route path="shipping-policy" element={<ShippingPolicyPage />} />
 
                 {/* Admin Panel (Protected — uses unified /login) */}
                 <Route path="admin/login" element={<Navigate to="/login" replace />} />

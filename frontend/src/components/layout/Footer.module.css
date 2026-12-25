@@ -112,6 +112,16 @@
   margin-top: 2px;
 }
 
+.contactLink {
+  color: inherit;
+  transition: color var(--transition-fast);
+  word-break: break-word;
+}
+
+.contactLink:hover {
+  color: #38bdf8;
+}
+
 .bottom {
   display: flex;
   flex-direction: column;
