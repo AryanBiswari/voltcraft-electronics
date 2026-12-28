@@ -6,6 +6,7 @@ import {
   Cable,
   Clock,
   Cpu,
+  Fan,
   HardDrive,
   Headphones,
   Laptop,
@@ -16,10 +17,11 @@ import {
   Package,
   Phone,
   ShieldCheck,
-  Sparkles,
+  Snowflake,
   Star,
   Truck,
   Wifi,
+  Wind,
   Wrench,
   Zap,
 } from 'lucide-react';
@@ -33,6 +35,10 @@ import styles from './HomePage.module.css';
 
 function getCategoryIcon(name: string) {
   const key = name.toLowerCase();
+  if (key.includes('ac') || key.includes('air') || key.includes('cool') || key.includes('split') || key.includes('inverter'))
+    return Snowflake;
+  if (key.includes('fan') || key.includes('vent')) return Fan;
+  if (key.includes('appliance') || key.includes('home')) return Wind;
   if (key.includes('ssd') || key.includes('storage') || key.includes('drive')) return HardDrive;
   if (key.includes('ram') || key.includes('memory')) return MemoryStick;
   if (key.includes('charg') || key.includes('power') || key.includes('adapter')) return Zap;
@@ -48,12 +54,12 @@ function getCategoryIcon(name: string) {
 }
 
 const trustTicker = [
-  'Same-Day Local Delivery',
-  '100% Genuine Brand Warranty',
-  'Doorstep Repair Pickup',
-  'Live Ticket Tracking',
-  'Certified Hardware Technicians',
-  'Fast SSD & RAM Upgrades',
+  'Same-Day AC Repair & Servicing',
+  'Split, Window & Inverter AC Experts',
+  'Foam-Jet Cleaning & Gas Refill',
+  '100% Genuine Spare Parts',
+  'Doorstep Pickup & Live Tracking',
+  'Branded Electronics & Accessories',
   'Server-Verified UPI Payments',
 ];
 
@@ -91,114 +97,130 @@ export function HomePage() {
 
   return (
     <>
-      {/* Flagship Obsidian Hero */}
+      {/* Flagship Obsidian Hero — Image-Led Split */}
       <section className={styles.hero}>
         <div className={styles.heroGridPattern} aria-hidden="true" />
         <div className={styles.heroOrbOne} aria-hidden="true" />
         <div className={styles.heroOrbTwo} aria-hidden="true" />
 
-        <div className={`container ${styles.heroInner}`}>
-          <div className={styles.heroCopy}>
-            <span className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} aria-hidden="true" />
-              <span>Local Electronics &amp; Certified Repair Hub</span>
-            </span>
+        <div className="container">
+          <div className={styles.heroInner}>
+            <div className={styles.heroCopy}>
+              <span className={styles.eyebrow}>
+                <span className={styles.eyebrowDot} aria-hidden="true" />
+                <span>AC Repair, Servicing &amp; Electronics Store</span>
+              </span>
 
-            <h1 className={styles.title}>
-              Next-Gen Electronics.{' '}
-              <span className={styles.titleGradient}>Certified Repairs.</span>
-            </h1>
+              <h1 className={styles.title}>
+                Expert AC Repair.{' '}
+                <span className={styles.titleGradient}>Genuine Electronics.</span>
+              </h1>
 
-            <p className={styles.subtitle}>
-              Upgrade your setup with genuine SSDs, RAM, fast chargers, networking gear, and
-              peripherals delivered same-day — or book a doorstep repair pickup in under 60 seconds.
-            </p>
+              <p className={styles.subtitle}>
+                Same-day split, window &amp; inverter AC servicing, gas refills, and repairs by
+                certified technicians — plus genuine electronics, appliances, and accessories
+                delivered to your door.
+              </p>
 
-            <div className={styles.ctaRow}>
-              <Link to="/products" className={styles.btnPrimary}>
-                <span>Explore Catalog</span>
-                <ArrowRight size={17} className={styles.btnArrow} />
-              </Link>
-              <Link to="/repair" className={styles.btnSecondary}>
-                <Wrench size={16} />
-                <span>Book a Repair</span>
-              </Link>
+              <div className={styles.ctaRow}>
+                <Link to="/repair" className={styles.btnPrimary}>
+                  <Wrench size={16} />
+                  <span>Book AC Service</span>
+                  <ArrowRight size={17} className={styles.btnArrow} />
+                </Link>
+                <Link to="/products" className={styles.btnSecondary}>
+                  <Package size={16} />
+                  <span>Shop Electronics</span>
+                </Link>
+              </div>
+
+              <div className={styles.statsRow}>
+                <div className={styles.statItem}>
+                  <span className={styles.statValue}>
+                    4.9 <Star size={14} className={styles.starIcon} fill="currentColor" />
+                  </span>
+                  <span className={styles.statLabel}>Local Rating</span>
+                </div>
+                <div className={styles.statDivider} aria-hidden="true" />
+                <div className={styles.statItem}>
+                  <span className={styles.statValue}>2,500+</span>
+                  <span className={styles.statLabel}>ACs &amp; Devices Serviced</span>
+                </div>
+                <div className={styles.statDivider} aria-hidden="true" />
+                <div className={styles.statItem}>
+                  <span className={styles.statValue}>Same-Day</span>
+                  <span className={styles.statLabel}>Technician Visit</span>
+                </div>
+              </div>
             </div>
 
-            <div className={styles.statsRow}>
-              <div className={styles.statItem}>
-                <span className={styles.statValue}>
-                  4.9 <Star size={14} className={styles.starIcon} fill="currentColor" />
-                </span>
-                <span className={styles.statLabel}>Local Rating</span>
-              </div>
-              <div className={styles.statDivider} aria-hidden="true" />
-              <div className={styles.statItem}>
-                <span className={styles.statValue}>2,500+</span>
-                <span className={styles.statLabel}>Devices Repaired</span>
-              </div>
-              <div className={styles.statDivider} aria-hidden="true" />
-              <div className={styles.statItem}>
-                <span className={styles.statValue}>Same-Day</span>
-                <span className={styles.statLabel}>Local Dispatch</span>
+            <div className={styles.heroVisual}>
+              <img
+                src="/images/hero-ac-electronics.jpg"
+                alt="Certified VoltCraft technician servicing a modern white split inverter AC unit with a digital clamp meter"
+                className={styles.heroImage}
+                loading="eager"
+              />
+              <div className={styles.heroImageOverlay} aria-hidden="true" />
+
+              <span className={styles.heroChipTopLeft}>
+                <span className={styles.liveDot} aria-hidden="true" />
+                Store &amp; Service Open
+              </span>
+
+              <span className={styles.heroChipTopRight}>
+                <Snowflake size={12} aria-hidden="true" />
+                90-Min Avg. Dispatch
+              </span>
+
+              <div className={styles.heroVisualFooter}>
+                <Link to="/track-repair" className={styles.visualFooterLink}>
+                  <span className={styles.visualFooterText}>
+                    <Wrench size={14} className={styles.visualFooterIcon} aria-hidden="true" />
+                    <span>Have a service ticket? Track repair live</span>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
 
-          <div className={styles.heroPanel}>
-            <div className={styles.panelHeader}>
-              <span className={styles.panelBadge}>
-                <Sparkles size={13} />
-                Why VoltCraft
+          <div className={styles.trustStrip}>
+            <div className={styles.trustItem}>
+              <span className={styles.highlightIconWrapCyan} aria-hidden="true">
+                <Wrench size={18} />
               </span>
-              <span className={styles.panelLive}>
-                <span className={styles.liveDot} aria-hidden="true" />
-                Store Open
-              </span>
-            </div>
-
-            <div className={styles.heroHighlights}>
-              <div className={styles.highlightItem}>
-                <span className={styles.highlightIconWrap} aria-hidden="true">
-                  <Truck size={20} />
-                </span>
-                <div>
-                  <h2 className={styles.highlightTitle}>Same-Day Local Delivery</h2>
-                  <p className={styles.highlightText}>
-                    Free doorstep delivery across eligible pincodes on orders above ₹999.
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.highlightItem}>
-                <span className={styles.highlightIconWrapCyan} aria-hidden="true">
-                  <Wrench size={20} />
-                </span>
-                <div>
-                  <h2 className={styles.highlightTitle}>Live Repair Tracking</h2>
-                  <p className={styles.highlightText}>
-                    Instant ticket IDs with real-time diagnosis notes and cost estimates.
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.highlightItem}>
-                <span className={styles.highlightIconWrapIndigo} aria-hidden="true">
-                  <ShieldCheck size={20} />
-                </span>
-                <div>
-                  <h2 className={styles.highlightTitle}>100% Genuine Warranty</h2>
-                  <p className={styles.highlightText}>
-                    Authentic sealed parts with secure, server-verified online payments.
-                  </p>
-                </div>
+              <div>
+                <h2 className={styles.highlightTitle}>Doorstep AC Service</h2>
+                <p className={styles.highlightText}>
+                  Split, window &amp; inverter units fixed on-site
+                </p>
               </div>
             </div>
 
-            <Link to="/track-repair" className={styles.panelFooterLink}>
-              <span>Already have a repair ticket? Track live status</span>
-              <ArrowUpRight size={15} />
-            </Link>
+            <div className={styles.trustItem}>
+              <span className={styles.highlightIconWrap} aria-hidden="true">
+                <Truck size={18} />
+              </span>
+              <div>
+                <h2 className={styles.highlightTitle}>Same-Day Delivery</h2>
+                <p className={styles.highlightText}>
+                  Free local delivery on electronics over ₹999
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.trustItem}>
+              <span className={styles.highlightIconWrapIndigo} aria-hidden="true">
+                <ShieldCheck size={18} />
+              </span>
+              <div>
+                <h2 className={styles.highlightTitle}>Genuine Warranty</h2>
+                <p className={styles.highlightText}>
+                  Original spare parts &amp; sealed branded products
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -334,42 +356,51 @@ export function HomePage() {
       <section className={styles.section}>
         <div className="container">
           <div className={`${styles.repairBanner} reveal`}>
+            <img
+              src="/images/hero-ac-electronics.jpg"
+              alt=""
+              aria-hidden="true"
+              className={styles.repairBgImage}
+              loading="lazy"
+            />
             <div className={styles.repairGlow} aria-hidden="true" />
             <div className={styles.repairContent}>
               <span className={styles.repairBadge}>
-                <Wrench size={13} />
-                Certified Service Center
+                <Snowflake size={13} />
+                Certified AC &amp; Electronics Service
               </span>
-              <h2 className={styles.repairTitle}>Laptop or Phone Acting Up?</h2>
+              <h2 className={styles.repairTitle}>AC Not Cooling or Acting Up?</h2>
               <p className={styles.repairText}>
-                Book a quick repair online — choose doorstep pickup or shop drop-off, receive an
-                instant ticket ID, and track technician notes and cost estimates live.
+                Book a certified technician for doorstep AC inspection, foam-jet cleaning, gas
+                refilling, or PCB repair — with instant ticket IDs, live updates, and transparent
+                pricing. We also service everyday electronics.
               </p>
 
               <div className={styles.repairSteps}>
                 <div className={styles.repairStep}>
                   <span className={styles.stepNum}>01</span>
-                  <span>Book Online</span>
+                  <span>Book Slot</span>
                 </div>
                 <div className={styles.repairStep}>
                   <span className={styles.stepNum}>02</span>
-                  <span>Live Diagnosis</span>
+                  <span>Doorstep Diagnosis</span>
                 </div>
                 <div className={styles.repairStep}>
                   <span className={styles.stepNum}>03</span>
-                  <span>Fast Delivery</span>
+                  <span>Cool &amp; Warranty-Backed</span>
                 </div>
               </div>
-            </div>
 
-            <div className={styles.repairActions}>
-              <Link to="/repair" className={styles.btnPrimary}>
-                <span>Book a Repair</span>
-                <ArrowRight size={16} className={styles.btnArrow} />
-              </Link>
-              <Link to="/track-repair" className={styles.btnOutlineDark}>
-                Track Ticket
-              </Link>
+              <div className={styles.repairActions}>
+                <Link to="/repair" className={styles.btnPrimary}>
+                  <Wrench size={16} />
+                  <span>Book AC Service</span>
+                  <ArrowRight size={16} className={styles.btnArrow} />
+                </Link>
+                <Link to="/track-repair" className={styles.btnOutlineDark}>
+                  Track Ticket
+                </Link>
+              </div>
             </div>
           </div>
         </div>
