@@ -195,6 +195,73 @@ a {
   }
 }
 
+@keyframes vcGradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes vcHeroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vcImageZoomIn {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes vcChipBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes vcFrameGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 28px 56px -20px rgba(0, 0, 0, 0.62),
+      0 0 0 1px rgba(56, 189, 248, 0.14),
+      0 0 36px -14px rgba(14, 165, 233, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 32px 62px -18px rgba(0, 0, 0, 0.66),
+      0 0 0 1px rgba(56, 189, 248, 0.3),
+      0 0 48px -10px rgba(56, 189, 248, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+}
+
+@keyframes vcBtnSheen {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
 /* Scroll-triggered reveal utilities */
 .reveal {
   opacity: 0;

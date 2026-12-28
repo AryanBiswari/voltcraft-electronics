@@ -1,9 +1,9 @@
 export const STORE_INFO = {
-  name: 'VoltCraft Electronics',
-  legalName: 'VoltCraft Electronics',
+  name: 'HemantAC Electronics',
+  legalName: 'HemantAC Electronics',
   tagline:
     'Your trusted neighborhood store for genuine electronics, laptop & PC upgrades, fast local delivery, and certified repair diagnostics.',
-  email: 'support@voltcraftelectronics.in',
+  email: 'support@hemantac.in',
   phone: '+91 7987403892',
   phoneHref: '+91 7987403892',
   address: 'Shop 12, Central Market Road, New Delhi 110001, India',

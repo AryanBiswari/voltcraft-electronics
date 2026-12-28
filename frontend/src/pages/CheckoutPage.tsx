@@ -186,7 +186,7 @@ export function CheckoutPage() {
         key: session.razorpay.keyId,
         amount: session.razorpay.amountPaise,
         currency: session.razorpay.currency,
-        name: 'VoltCraft Electronics',
+        name: 'HemantAC Electronics',
         description: `Order ${session.orderCode}`,
         order_id: session.razorpay.orderId,
         prefill: {

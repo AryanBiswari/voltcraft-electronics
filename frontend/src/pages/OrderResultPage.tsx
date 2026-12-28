@@ -77,7 +77,7 @@ export function OrderResultPage() {
         </h1>
         <p className={styles.subtitle}>
           {isSuccess
-            ? 'Thank you for shopping with VoltCraft Electronics. Your payment is verified and stock has been reserved.'
+            ? 'Thank you for shopping with HemantAC Electronics. Your payment is verified and stock has been reserved.'
             : isRefundReview
               ? 'Your payment succeeded, but an item went out of stock during confirmation. Our team will contact you promptly for a refund or alternative.'
               : 'Your payment could not be completed. No stock was deducted from your order. You can retry checkout anytime.'}

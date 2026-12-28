@@ -45,7 +45,7 @@ export function AdminLayout() {
         <div>
           <h1 className={styles.adminTitle}>
             <ShieldCheck size={20} />
-            <span>VoltCraft Admin Panel</span>
+            <span>HemantAC Admin Panel</span>
           </h1>
           <p className={styles.adminMeta}>
             Signed in as {admin?.name} ({admin?.email})

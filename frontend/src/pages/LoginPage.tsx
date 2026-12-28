@@ -132,7 +132,7 @@ export function LoginPage() {
         </form>
 
         <div className={styles.footer}>
-          New to VoltCraft?{' '}
+          New to HemantAC?{' '}
           <Link
             to={`/register${redirectTo !== '/' ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}`}
             className={styles.footerLink}

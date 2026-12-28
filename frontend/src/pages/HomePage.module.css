@@ -120,10 +120,12 @@
 }
 
 .titleGradient {
-  background: var(--gradient-text);
+  background: linear-gradient(120deg, #60a5fa 0%, #38bdf8 30%, #a5b4fc 55%, #38bdf8 80%, #60a5fa 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: vcGradientFlow 6.5s ease-in-out infinite;
 }
 
 .subtitle {
@@ -142,6 +144,8 @@
 }
 
 .btnPrimary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -157,10 +161,35 @@
     background var(--transition-fast);
 }
 
+.btnPrimary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+}
+
 .btnPrimary:hover {
   background: var(--gradient-accent-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-accent-lg);
+}
+
+.btnPrimary:hover::after {
+  animation: vcBtnSheen 750ms var(--ease-out-expo);
+}
+
+.btnPrimary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btnArrow {
@@ -247,9 +276,12 @@
   width: 100%;
   box-shadow:
     0 28px 56px -20px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(56, 189, 248, 0.1),
+    0 0 0 1px rgba(56, 189, 248, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  animation: vcFadeUp 760ms var(--ease-out-expo) 160ms both;
+  animation:
+    vcHeroReveal 820ms var(--ease-out-expo) 160ms both,
+    vcFrameGlow 5.5s ease-in-out 1.1s infinite;
+  will-change: transform, box-shadow;
 }
 
 .heroImage {
@@ -258,11 +290,12 @@
   object-fit: cover;
   object-position: center 22%;
   display: block;
-  transition: transform 600ms var(--ease-out-expo);
+  animation: vcImageZoomIn 1100ms var(--ease-out-expo) 140ms both;
+  transition: transform 650ms var(--ease-out-expo);
 }
 
 .heroVisual:hover .heroImage {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .heroImageOverlay {
@@ -291,6 +324,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  animation: vcFadeUp 560ms var(--ease-out-expo) 360ms both, vcChipBob 4.6s ease-in-out 1.1s infinite;
 }
 
 .heroChipTopRight {
@@ -310,6 +344,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  animation: vcFadeUp 560ms var(--ease-out-expo) 460ms both, vcChipBob 5.2s ease-in-out 1.4s infinite;
 }
 
 .liveDot {
@@ -382,14 +417,33 @@
   border-radius: var(--radius-lg);
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(148, 163, 184, 0.1);
+  animation: vcFadeUp 580ms var(--ease-out-expo) both;
   transition: background-color var(--transition-fast), border-color var(--transition-fast),
     transform var(--transition-fast);
 }
 
+.trustItem:nth-child(1) {
+  animation-delay: 360ms;
+}
+
+.trustItem:nth-child(2) {
+  animation-delay: 450ms;
+}
+
+.trustItem:nth-child(3) {
+  animation-delay: 540ms;
+}
+
 .trustItem:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(96, 165, 250, 0.3);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(96, 165, 250, 0.36);
+  transform: translateY(-2px);
+}
+
+.trustItem:hover .highlightIconWrap,
+.trustItem:hover .highlightIconWrapCyan,
+.trustItem:hover .highlightIconWrapIndigo {
+  transform: scale(1.1) rotate(-4deg);
 }
 
 .highlightIconWrap,
@@ -402,6 +456,7 @@
   height: 36px;
   border-radius: 10px;
   flex-shrink: 0;
+  transition: transform var(--transition-fast);
 }
 
 .highlightIconWrap {
@@ -634,25 +689,19 @@
   background: var(--gradient-hero);
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: var(--radius-2xl);
-  padding: var(--space-10);
-  min-height: 290px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
 
-.repairBgImage {
-  position: absolute;
-  inset: 0;
+.repairModelWrap {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0.22;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .repairGlow {
@@ -845,16 +894,9 @@
 
 @media (min-width: 900px) {
   .repairBanner {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: var(--space-10);
     padding: var(--space-12);
-  }
-
-  .repairBgImage {
-    left: auto;
-    right: 0;
-    width: 48%;
-    opacity: 0.82;
-    mask-image: linear-gradient(to left, #000 54%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to left, #000 54%, transparent 100%);
   }
 }
 
@@ -896,11 +938,20 @@
   .liveDot,
   .tickerTrack,
   .heroCopy > *,
-  .heroVisual {
+  .heroVisual,
+  .heroImage,
+  .titleGradient,
+  .heroChipTopLeft,
+  .heroChipTopRight,
+  .trustItem {
     animation: none;
   }
 
-  .heroImage {
+  .heroImage,
+  .btnPrimary::after,
+  .highlightIconWrap,
+  .highlightIconWrapCyan,
+  .highlightIconWrapIndigo {
     transition: none;
   }
 }

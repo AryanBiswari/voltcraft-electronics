@@ -25,6 +25,9 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
+import { LiveAcModel2D } from '../components/common/LiveAcModel2D';
+import { LiveDispatchTracker2D } from '../components/common/LiveDispatchTracker2D';
+import { LiveElectronicsShowcase2D } from '../components/common/LiveElectronicsShowcase2D';
 import { ProductGridSkeleton } from '../components/common/Skeleton';
 import { EmptyState, ErrorState } from '../components/common/StateViews';
 import { ProductCard } from '../components/products/ProductCard';
@@ -157,7 +160,7 @@ export function HomePage() {
             <div className={styles.heroVisual}>
               <img
                 src="/images/hero-ac-electronics.jpg"
-                alt="Certified VoltCraft technician servicing a modern white split inverter AC unit with a digital clamp meter"
+                alt="Certified HemantAC technician servicing a modern white split inverter AC unit with a digital clamp meter"
                 className={styles.heroImage}
                 loading="eager"
               />
@@ -283,6 +286,15 @@ export function HomePage() {
         </section>
       )}
 
+      {/* Interactive 2D Electronics Showcase */}
+      <section className={styles.section}>
+        <div className="container">
+          <div className="reveal">
+            <LiveElectronicsShowcase2D />
+          </div>
+        </div>
+      </section>
+
       {/* Featured Products */}
       <section className={styles.section}>
         <div className="container">
@@ -352,17 +364,10 @@ export function HomePage() {
         </section>
       )}
 
-      {/* Dark Flagship Repair Banner */}
+      {/* Dark Flagship Repair Banner with Interactive 2D AC Model */}
       <section className={styles.section}>
         <div className="container">
           <div className={`${styles.repairBanner} reveal`}>
-            <img
-              src="/images/hero-ac-electronics.jpg"
-              alt=""
-              aria-hidden="true"
-              className={styles.repairBgImage}
-              loading="lazy"
-            />
             <div className={styles.repairGlow} aria-hidden="true" />
             <div className={styles.repairContent}>
               <span className={styles.repairBadge}>
@@ -402,13 +407,21 @@ export function HomePage() {
                 </Link>
               </div>
             </div>
+
+            <div className={styles.repairModelWrap}>
+              <LiveAcModel2D />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Shop Info Bento */}
+      {/* Interactive 2D Live Dispatch Tracker + Shop Info Bento */}
       <section className={styles.sectionAlt}>
         <div className="container">
+          <div className="reveal" style={{ marginBottom: 'var(--space-8)' }}>
+            <LiveDispatchTracker2D />
+          </div>
+
           <div className={styles.shopInfoGrid}>
             <div className={`${styles.infoCard} reveal`} style={{ '--reveal-delay': '0ms' } as CSSProperties}>
               <span className={styles.infoIcon} aria-hidden="true">

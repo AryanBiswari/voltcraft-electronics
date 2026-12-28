@@ -112,7 +112,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch?: () => void }) {
                 <Zap size={19} strokeWidth={2.5} />
               </span>
               <span className={styles.brandText}>
-                <span className={styles.brandName}>VoltCraft</span>
+                <span className={styles.brandName}>HemantAC</span>
                 <span className={styles.brandSub}>Electronics</span>
               </span>
             </Link>
