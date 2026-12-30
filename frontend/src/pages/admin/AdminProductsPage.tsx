@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Edit2, Plus, Power, RefreshCw, Trash2, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Edit2, Loader2, Plus, Power, RefreshCw, Trash2, Upload, X } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingState } from '../../components/common/StateViews';
 import {
   adminCreateProduct,
   adminDeleteProduct,
   adminGetProducts,
   adminUpdateProduct,
+  adminUploadImage,
 } from '../../lib/adminApi';
 import { formatCurrency } from '../../lib/format';
 import type { AdminProduct } from '../../types/admin';
@@ -22,6 +23,7 @@ interface ProductFormState {
   stock_qty: string;
   low_stock_threshold: string;
   image_url: string;
+  image_urls: string[];
   is_featured: boolean;
   is_active: boolean;
 }
@@ -36,7 +38,8 @@ const emptyForm: ProductFormState = {
   mrp: '',
   stock_qty: '10',
   low_stock_threshold: '5',
-  image_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+  image_url: '',
+  image_urls: [],
   is_featured: false,
   is_active: true,
 };
@@ -53,6 +56,10 @@ export function AdminProductsPage() {
   const [form, setForm] = useState<ProductFormState>(emptyForm);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [uploadingMain, setUploadingMain] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
+  const mainFileRef = useRef<HTMLInputElement>(null);
+  const galleryFileRef = useRef<HTMLInputElement>(null);
 
   const loadProducts = useCallback(async () => {
     setLoading(true);
@@ -92,6 +99,7 @@ export function AdminProductsPage() {
       stock_qty: String(product.stock_qty),
       low_stock_threshold: String(product.low_stock_threshold),
       image_url: product.image_url,
+      image_urls: (product.image_urls ?? []).filter((u) => u && u !== product.image_url),
       is_featured: product.is_featured,
       is_active: product.is_active,
     });
@@ -99,9 +107,59 @@ export function AdminProductsPage() {
     setModalOpen(true);
   };
 
+  const handleMainImageUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setFormError(null);
+    setUploadingMain(true);
+    try {
+      const url = await adminUploadImage(file);
+      setForm((prev) => ({ ...prev, image_url: url }));
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Failed to upload main image.');
+    } finally {
+      setUploadingMain(false);
+    }
+  };
+
+  const handleGalleryUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = '';
+    if (files.length === 0) return;
+    setFormError(null);
+    setUploadingGallery(true);
+    try {
+      const uploaded: string[] = [];
+      for (const file of files.slice(0, 10)) {
+        const url = await adminUploadImage(file);
+        uploaded.push(url);
+      }
+      setForm((prev) => ({
+        ...prev,
+        image_urls: [...prev.image_urls, ...uploaded].slice(0, 10),
+      }));
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Failed to upload gallery photos.');
+    } finally {
+      setUploadingGallery(false);
+    }
+  };
+
+  const removeGalleryImage = (index: number) => {
+    setForm((prev) => ({
+      ...prev,
+      image_urls: prev.image_urls.filter((_, idx) => idx !== index),
+    }));
+  };
+
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (!form.image_url.trim()) {
+      setFormError('Please upload a main product photo.');
+      return;
+    }
     setSaving(true);
     try {
       const payload = {
@@ -116,6 +174,7 @@ export function AdminProductsPage() {
         stock_qty: Number(form.stock_qty),
         low_stock_threshold: Number(form.low_stock_threshold),
         image_url: form.image_url.trim(),
+        image_urls: form.image_urls,
         is_featured: form.is_featured,
         is_active: form.is_active,
       };
@@ -358,14 +417,62 @@ export function AdminProductsPage() {
                   />
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.fieldLabel}>Image URL *</label>
+                  <label className={styles.fieldLabel}>Main Product Photo *</label>
                   <input
-                    type="url"
-                    required
-                    value={form.image_url}
-                    onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-                    className={styles.input}
+                    ref={mainFileRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    style={{ display: 'none' }}
+                    onChange={(e) => void handleMainImageUpload(e)}
                   />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    {form.image_url ? (
+                      <img
+                        src={form.image_url}
+                        alt="Main product preview"
+                        style={{
+                          width: 56,
+                          height: 56,
+                          objectFit: 'cover',
+                          borderRadius: 10,
+                          border: '1px solid rgba(15, 23, 42, 0.14)',
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          width: 56,
+                          height: 56,
+                          borderRadius: 10,
+                          border: '1px dashed rgba(15, 23, 42, 0.25)',
+                          background: '#f8fafc',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '0.7rem',
+                          color: '#64748b',
+                        }}
+                      >
+                        No photo
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      className={styles.smallBtn}
+                      disabled={uploadingMain}
+                      onClick={() => mainFileRef.current?.click()}
+                      style={{ padding: '8px 14px', fontSize: '0.82rem' }}
+                    >
+                      {uploadingMain ? <Loader2 size={14} /> : <Upload size={14} />}
+                      <span>
+                        {uploadingMain
+                          ? 'Uploading…'
+                          : form.image_url
+                            ? 'Change Photo'
+                            : 'Upload Photo'}
+                      </span>
+                    </button>
+                  </div>
                 </div>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel}>Selling Price (₹) *</label>
@@ -412,6 +519,82 @@ export function AdminProductsPage() {
                     onChange={(e) => setForm({ ...form, low_stock_threshold: e.target.value })}
                     className={styles.input}
                   />
+                </div>
+                <div className={`${styles.field} ${styles.spanFull}`}>
+                  <label className={styles.fieldLabel}>
+                    Gallery Photos (extra angles, optional)
+                  </label>
+                  <input
+                    ref={galleryFileRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple
+                    style={{ display: 'none' }}
+                    onChange={(e) => void handleGalleryUpload(e)}
+                  />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className={styles.smallBtn}
+                      disabled={uploadingGallery || form.image_urls.length >= 10}
+                      onClick={() => galleryFileRef.current?.click()}
+                      style={{ padding: '8px 14px', fontSize: '0.82rem' }}
+                    >
+                      {uploadingGallery ? <Loader2 size={14} /> : <Upload size={14} />}
+                      <span>
+                        {uploadingGallery ? 'Uploading…' : 'Upload Gallery Photos'}
+                      </span>
+                    </button>
+                    <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+                      {form.image_urls.length}/10 photos · JPG, PNG, WebP (max 5 MB each)
+                    </span>
+                  </div>
+                  {form.image_urls.length > 0 && (
+                    <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+                      {form.image_urls.map((url, idx) => (
+                        <div
+                          key={`${url}-${idx}`}
+                          style={{ position: 'relative', width: 62, height: 62 }}
+                        >
+                          <img
+                            src={url}
+                            alt={`Gallery angle ${idx + 1}`}
+                            style={{
+                              width: 62,
+                              height: 62,
+                              objectFit: 'cover',
+                              borderRadius: 8,
+                              border: '1px solid rgba(15, 23, 42, 0.14)',
+                            }}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeGalleryImage(idx)}
+                            title="Remove photo"
+                            aria-label={`Remove photo ${idx + 1}`}
+                            style={{
+                              position: 'absolute',
+                              top: -6,
+                              right: -6,
+                              width: 20,
+                              height: 20,
+                              borderRadius: '50%',
+                              border: 'none',
+                              background: '#dc2626',
+                              color: '#fff',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              cursor: 'pointer',
+                              padding: 0,
+                            }}
+                          >
+                            <X size={12} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className={`${styles.field} ${styles.spanFull}`}>
                   <label className={styles.fieldLabel}>Description *</label>

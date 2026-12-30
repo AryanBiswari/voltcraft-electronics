@@ -14,44 +14,45 @@ export function AboutContactPage() {
       <section className={styles.section}>
         <h2>Who We Are</h2>
         <p>
-          <strong>{STORE_INFO.name}</strong> is a neighborhood electronics retail store and
-          certified repair center based in {STORE_INFO.cityState}. We supply genuine computer
-          components, laptop upgrades, audio gear, cables, chargers, networking hardware, and
-          everyday tech accessories at transparent prices.
+          <strong>{STORE_INFO.name}</strong> is a GST-registered appliance spare parts store and AC
+          repair center based in {STORE_INFO.cityState}, serving customers since{' '}
+          <strong>{STORE_INFO.foundedDate}</strong>. We deal in all air conditioner (AC) parts
+          including refrigerant gas, copper pipes, and essential components, along with complete
+          spare parts for washing machines and refrigerators.
         </p>
         <p>
-          Alongside online ordering with fast local delivery and in-store pickup, our in-house
-          technicians provide reliable diagnostics and repair services for laptops, desktops,
-          monitors, and accessories—backed by real-time order and repair tracking.
+          Alongside online ordering with local delivery across {STORE_INFO.serviceArea} and
+          in-store pickup, our team provides reliable AC repair services backed by transparent
+          order and repair tracking.
         </p>
 
         <div className={styles.highlightsGrid}>
           <div className={styles.highlightCard}>
-            <h3>100% Genuine Products</h3>
+            <h3>AC, Fridge &amp; Washing Machine Parts</h3>
             <p>
-              Every item is sourced through authorized distributors and includes applicable
-              manufacturer warranty support.
+              Wide range of spare parts including AC gas, copper pipes, and components for
+              refrigerators and washing machines.
             </p>
           </div>
           <div className={styles.highlightCard}>
-            <h3>Certified Repair Desk</h3>
+            <h3>AC Repair Services</h3>
             <p>
-              Structured diagnostics, upfront repair estimates, and transparent status updates
-              from check-in to pickup.
+              Dependable AC inspection and repair services with transparent communication from
+              booking to completion.
             </p>
           </div>
           <div className={styles.highlightCard}>
-            <h3>Fast Local Delivery</h3>
+            <h3>Local Delivery &amp; Pickup</h3>
             <p>
-              Same-day local dispatch on eligible orders, with free delivery on orders above ₹
-              {STORE_INFO.freeDeliveryThreshold}.
+              Local delivery available in {STORE_INFO.serviceArea} with distance-based delivery
+              charges, plus free in-store pickup.
             </p>
           </div>
           <div className={styles.highlightCard}>
             <h3>Secure Online Payments</h3>
             <p>
-              All online transactions are encrypted and securely processed via Razorpay Payment
-              Gateway.
+              Online prepaid payments are securely processed via {STORE_INFO.paymentPartner}. Cash
+              on Delivery (COD) is currently unavailable.
             </p>
           </div>
         </div>
@@ -60,9 +61,9 @@ export function AboutContactPage() {
       <section id="contact" className={styles.section}>
         <h2>Contact Us</h2>
         <p>
-          Have a question about an order, product compatibility, bulk pricing, warranty claim, or a
-          repair ticket? Reach out using any of the channels below and our team will be happy to
-          help.
+          Have a question about AC, refrigerator, or washing machine parts, an existing order, or
+          an AC repair booking? Reach out using any of the channels below and our team will be
+          happy to help.
         </p>
 
         <div className={styles.contactGrid}>
@@ -82,9 +83,9 @@ export function AboutContactPage() {
               <Phone size={20} />
             </span>
             <div>
-              <div className={styles.contactLabel}>Phone / Helpdesk</div>
+              <div className={styles.contactLabel}>Phone / WhatsApp</div>
               <div className={styles.contactValue}>{STORE_INFO.phone}</div>
-              <div className={styles.contactNote}>Available during store working hours</div>
+              <div className={styles.contactNote}>Calls &amp; WhatsApp support available</div>
             </div>
           </a>
 
@@ -95,7 +96,7 @@ export function AboutContactPage() {
             <div>
               <div className={styles.contactLabel}>Shop Address</div>
               <div className={styles.contactValue}>{STORE_INFO.address}</div>
-              <div className={styles.contactNote}>Walk-in purchases, pickup &amp; repair drop-off</div>
+              <div className={styles.contactNote}>Walk-in purchases, pickup &amp; repair desk</div>
             </div>
           </div>
 

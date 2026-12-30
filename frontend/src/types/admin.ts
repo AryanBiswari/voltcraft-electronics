@@ -40,6 +40,7 @@ export interface AdminProduct {
   stock_qty: number;
   low_stock_threshold: number;
   image_url: string;
+  image_urls?: string[];
   is_featured: boolean;
   is_active: boolean;
   created_at: string;

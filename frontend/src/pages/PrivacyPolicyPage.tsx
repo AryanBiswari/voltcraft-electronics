@@ -61,10 +61,10 @@ export function PrivacyPolicyPage() {
       <section className={styles.section}>
         <h2>4. Payment Processing &amp; Third Parties</h2>
         <p>
-          Online payments are processed securely by <strong>Razorpay</strong>, which uses
-          industry-standard encryption and PCI-DSS compliant infrastructure. We only share the
-          minimum information required with trusted partners such as payment processors, courier
-          partners, and email/SMS service providers to fulfill your request.
+          Online payments are processed securely by <strong>{STORE_INFO.paymentPartner}</strong>,
+          which uses industry-standard encryption and PCI-DSS compliant infrastructure. We only
+          share the minimum information required with trusted partners such as payment processors,
+          local delivery personnel, and email/SMS service providers to fulfill your request.
         </p>
         <p>
           We do <strong>not</strong> sell, rent, or trade your personal information to third-party

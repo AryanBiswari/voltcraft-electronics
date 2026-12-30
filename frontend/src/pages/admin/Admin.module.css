@@ -1,5 +1,5 @@
 .shell {
-  padding: var(--space-6) 0 var(--space-16);
+  padding-block: var(--space-6) var(--space-16);
 }
 
 .topBar {

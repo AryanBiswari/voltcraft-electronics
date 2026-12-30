@@ -10,58 +10,50 @@ export function ShippingPolicyPage() {
       subtitle="Everything you need to know about order dispatch times, local delivery, pickup, and shipping charges."
     >
       <section className={styles.section}>
-        <h2>1. Order Processing &amp; Dispatch</h2>
+        <h2>1. Serviceable Area</h2>
         <p>
-          Orders placed on <strong>{STORE_INFO.name}</strong> are typically processed and packed
-          within <strong>24 hours</strong> (excluding Sundays and public holidays). Orders
-          confirmed before <strong>4:00 PM IST</strong> on working days are eligible for same-day
-          local dispatch where available.
+          <strong>{STORE_INFO.name}</strong> currently delivers exclusively to{' '}
+          <strong>{STORE_INFO.serviceArea}</strong>. Orders are processed on working days
+          (Monday to Saturday; closed on Sundays and public holidays).
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>2. Delivery Options &amp; Estimated Timelines</h2>
+        <h2>2. Delivery Options &amp; Charges</h2>
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
               <tr>
                 <th>Delivery Method</th>
-                <th>Estimated Timeline</th>
-                <th>Shipping Charges</th>
+                <th>Service Area</th>
+                <th>Delivery Charges</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Same-Day Local Delivery</td>
-                <td>Same day / next business day</td>
-                <td>
-                  Free on orders above ₹{STORE_INFO.freeDeliveryThreshold} (standard local fee
-                  shown at checkout otherwise)
-                </td>
-              </tr>
-              <tr>
-                <td>Standard Courier Delivery (India)</td>
-                <td>3–7 business days depending on PIN code</td>
-                <td>Calculated at checkout based on order value / weight</td>
+                <td>Local Delivery</td>
+                <td>{STORE_INFO.serviceArea}</td>
+                <td>Calculated based on distance from our store</td>
               </tr>
               <tr>
                 <td>In-Store Pickup</td>
-                <td>Ready within 2–4 working hours</td>
+                <td>Our Dabra store</td>
                 <td>Free</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          Delivery timelines are estimates and may occasionally be affected by weather conditions,
-          courier disruptions, festive peaks, or regional restrictions.
+          Delivery charges vary according to the distance between our shop and the delivery
+          address. Delivery timelines may occasionally be affected by weather conditions, local
+          restrictions, or festive peaks.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2>3. In-Store Pickup</h2>
         <p>
-          If you choose store pickup at checkout, wait for our confirmation message/status update
+          If you choose store pickup, please wait for our confirmation message/status update
           before visiting. Orders can be collected at:
         </p>
         <div className={styles.callout}>
@@ -81,21 +73,22 @@ export function ShippingPolicyPage() {
         <h2>4. Order Tracking</h2>
         <p>
           Once your order is confirmed, you can track its real-time status anytime from the{' '}
-          <strong>Track Order</strong> page using your Order ID. Dispatch and courier tracking
-          updates are also shared via your registered contact details.
+          <strong>Track Order</strong> page using your Order ID. Delivery updates are also shared
+          via your registered contact details.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2>5. Packaging &amp; Damaged Shipments</h2>
         <p>
-          All electronics and sensitive components are carefully packed with protective cushioning
-          to minimize transit risk. If a package arrives visibly tampered with or damaged, please
-          note it with the delivery executive and contact us within <strong>24 hours</strong> at{' '}
+          All AC, washing machine, and refrigerator parts are carefully packed to minimize transit
+          risk. Please record a continuous <strong>unboxing video</strong> when opening your
+          order. If a package arrives visibly tampered with, damaged, or contains a wrong item,
+          please inform us within <strong>24 hours of delivery</strong> at{' '}
           <a href={`mailto:${STORE_INFO.email}`} className={styles.helpLink}>
             {STORE_INFO.email}
           </a>{' '}
-          or{' '}
+          or call / WhatsApp{' '}
           <a href={`tel:${STORE_INFO.phoneHref}`} className={styles.helpLink}>
             {STORE_INFO.phone}
           </a>

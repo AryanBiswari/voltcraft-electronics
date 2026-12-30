@@ -37,10 +37,29 @@ interface ProductRow {
   stock_qty: number;
   low_stock_threshold: number;
   image_url: string;
+  image_urls?: string[] | null;
   is_featured: boolean;
   is_active: boolean;
   created_at: string;
   updated_at: string;
+}
+
+function normalizeImageUrls(primaryUrl: string, extras?: unknown): string[] {
+  const list: string[] = [];
+  if (primaryUrl && typeof primaryUrl === 'string') {
+    list.push(primaryUrl.trim());
+  }
+  if (Array.isArray(extras)) {
+    for (const item of extras) {
+      if (typeof item === 'string') {
+        const trimmed = item.trim();
+        if (trimmed && /^https?:\/\//i.test(trimmed) && !list.includes(trimmed)) {
+          list.push(trimmed);
+        }
+      }
+    }
+  }
+  return list;
 }
 
 function serializeProduct(row: ProductRow) {
@@ -50,6 +69,8 @@ function serializeProduct(row: ProductRow) {
       : row.stock_qty <= row.low_stock_threshold
         ? 'LOW_STOCK'
         : 'IN_STOCK';
+
+  const imageUrls = normalizeImageUrls(row.image_url, row.image_urls);
 
   return {
     id: row.id,
@@ -66,6 +87,7 @@ function serializeProduct(row: ProductRow) {
     low_stock_threshold: row.low_stock_threshold,
     stock_status: stockStatus,
     image_url: row.image_url,
+    image_urls: imageUrls,
     is_featured: row.is_featured,
     created_at: row.created_at,
     updated_at: row.updated_at,
@@ -146,7 +168,7 @@ router.get('/', async (req, res, next) => {
 
     const rowsResult = await query<ProductRow>(
       `SELECT id, name, slug, category, brand, sku, description, specs,
-              price, mrp, stock_qty, low_stock_threshold, image_url,
+              price, mrp, stock_qty, low_stock_threshold, image_url, image_urls,
               is_featured, is_active, created_at, updated_at
        FROM products
        WHERE ${whereClause}
@@ -178,7 +200,7 @@ router.get('/:slug', async (req, res, next) => {
 
     const result = await query<ProductRow>(
       `SELECT id, name, slug, category, brand, sku, description, specs,
-              price, mrp, stock_qty, low_stock_threshold, image_url,
+              price, mrp, stock_qty, low_stock_threshold, image_url, image_urls,
               is_featured, is_active, created_at, updated_at
        FROM products
        WHERE slug = $1 AND is_active = TRUE

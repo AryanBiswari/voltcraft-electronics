@@ -1,3 +1,4 @@
+import path from 'path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -20,8 +21,12 @@ if (env.TRUST_PROXY) {
   app.set('trust proxy', 1);
 }
 
-// Security headers
-app.use(helmet());
+// Security headers (allow cross-origin image loading for /uploads)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 
 // Strict CORS restricted to FRONTEND_URL
 app.use(
@@ -39,6 +44,9 @@ app.use(
   })
 );
 
+// Allow up to 8MB JSON payload exclusively for admin image uploads (base64)
+app.use('/api/admin/upload-image', express.json({ limit: '8mb' }));
+
 // Body parsers & cookies (preserve rawBody for Razorpay webhook HMAC verification)
 app.use(
   express.json({
@@ -50,6 +58,9 @@ app.use(
 );
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser());
+
+// Serve uploaded product images statically
+app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 
 // API Routes
 app.get('/api/events', subscribeRealtimeEvents);

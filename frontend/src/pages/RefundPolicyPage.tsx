@@ -7,7 +7,7 @@ export function RefundPolicyPage() {
     <PolicyLayout
       badge="Policy"
       title="Refund, Cancellation & Return Policy"
-      subtitle="Clear guidelines for order cancellations, returns, replacements, and refund timelines."
+      subtitle="Clear guidelines for order cancellations, returns, unboxing verification, and our no-refund policy."
     >
       <section className={styles.section}>
         <h2>1. Order Cancellation Policy</h2>
@@ -18,125 +18,90 @@ export function RefundPolicyPage() {
             <a href={`mailto:${STORE_INFO.email}`} className={styles.helpLink}>
               {STORE_INFO.email}
             </a>{' '}
-            or calling{' '}
+            or calling / messaging us on WhatsApp at{' '}
             <a href={`tel:${STORE_INFO.phoneHref}`} className={styles.helpLink}>
               {STORE_INFO.phone}
             </a>{' '}
             with your Order ID.
           </li>
           <li>
-            Once an order has been shipped or handed over to our delivery partner, it cannot be
-            cancelled and will instead follow the return/replacement policy below.
+            Once an order has been dispatched for delivery, it cannot be cancelled.
           </li>
           <li>
-            If an order is cancelled by us due to stock unavailability or verification issues, a
-            100% refund is initiated automatically to the original payment method.
+            If an order is cancelled by us due to stock unavailability or payment/verification
+            issues, the charged amount will be reversed to the original payment method via{' '}
+            <strong>{STORE_INFO.paymentPartner}</strong>.
           </li>
         </ul>
       </section>
 
       <section className={styles.section}>
-        <h2>2. Return &amp; Replacement Eligibility</h2>
+        <h2>2. No-Refund Policy</h2>
         <p>
-          We accept return or replacement requests within <strong>7 days of delivery</strong> under
-          the following conditions:
+          Please note that <strong>{STORE_INFO.name}</strong> follows a{' '}
+          <strong>No-Refund Policy</strong> on delivered orders. Please carefully verify product
+          compatibility, specifications, and quantity before placing your order.
         </p>
-        <ul className={styles.list}>
-          <li>The product arrived damaged, defective, or dead on arrival (DOA).</li>
-          <li>You received the wrong item, variant, or an incomplete package.</li>
-          <li>
-            The item is unused, in its original condition, with all manufacturer seals, packaging,
-            manuals, accessories, and the original invoice intact.
-          </li>
-        </ul>
         <div className={styles.callout}>
-          <strong>Tip for Transit Damage:</strong> Please record a quick unboxing video when
-          opening high-value electronics shipments. Sharing clear photos or video helps us approve
-          damaged or wrong-item replacements quickly.
+          <strong>Mandatory Unboxing Video:</strong> To report any damaged, defective, missing, or
+          wrong item, recording a clear, continuous <strong>unboxing video</strong> from the sealed
+          package is <strong>mandatory</strong>. Claims must be reported within{' '}
+          <strong>24 hours of delivery</strong>.
         </div>
       </section>
 
       <section className={styles.section}>
-        <h2>3. Non-Returnable Items</h2>
-        <p>The following items are generally not eligible for return unless defective on arrival:</p>
+        <h2>3. Return / Issue Reporting Eligibility</h2>
+        <p>
+          If you receive a damaged, defective, or wrong item, contact us within{' '}
+          <strong>24 hours of delivery</strong> with your Order ID and the mandatory unboxing
+          video.
+        </p>
         <ul className={styles.list}>
-          <li>Software licenses, digital codes, or activated products.</li>
           <li>
-            Components damaged due to improper installation, physical impact, liquid exposure, or
-            voltage surge after delivery.
+            The item must be unused, in its original condition, with all original packaging,
+            accessories, labels, and invoice intact.
           </li>
-          <li>Opened consumables such as thermal paste, adhesives, or screen protectors.</li>
-          <li>Items missing original serial number stickers, packaging, or included accessories.</li>
+          <li>
+            <strong>Return Method:</strong> For approved return/exchange requests, customers can
+            choose either <strong>in-store drop-off</strong> at {STORE_INFO.shortAddress} or{' '}
+            <strong>local pickup</strong> (within our service area).
+          </li>
         </ul>
       </section>
 
       <section className={styles.section}>
-        <h2>4. Refund Processing Timeline</h2>
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Scenario</th>
-                <th>Resolution</th>
-                <th>Expected Timeline</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Pre-dispatch Cancellation</td>
-                <td>Full refund to original payment method</td>
-                <td>5–7 business days</td>
-              </tr>
-              <tr>
-                <td>Approved Return / Refund</td>
-                <td>Refund initiated after quality check</td>
-                <td>5–7 business days after receipt</td>
-              </tr>
-              <tr>
-                <td>Defective / Wrong Item</td>
-                <td>Free replacement or full refund</td>
-                <td>Dispatched within 1–3 business days</td>
-              </tr>
-              <tr>
-                <td>Failed Payment (Amount Debited)</td>
-                <td>Auto-reversal by bank / Razorpay</td>
-                <td>3–7 business days</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>4. Failed Online Payments</h2>
         <p>
-          All approved online refunds are credited strictly back to the{' '}
-          <strong>original payment source</strong> (UPI, credit/debit card, net-banking, or
-          wallet) via Razorpay. Bank processing times may vary slightly depending on your issuer.
+          All online payments are processed via <strong>{STORE_INFO.paymentPartner}</strong>. If
+          an amount is debited from your bank account/UPI for a failed or unconfirmed transaction,
+          it is automatically reversed by your bank / {STORE_INFO.paymentPartner} to the original
+          payment source as per standard banking timelines.
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>5. Repair Service Cancellations &amp; Refunds</h2>
+        <h2>5. AC Repair Service Cancellations</h2>
         <p>
-          Repair bookings can be cancelled before repair work begins. Diagnostic inspection fees
-          (if applicable and disclosed upfront) are non-refundable once inspection has been
-          completed. If a repaired device shows the same reported issue within the stated service
-          warranty window, bring it back to our shop with your Repair Ticket ID for re-inspection
-          at no extra labor charge.
+          AC repair bookings can be cancelled before repair work begins. No chargeable repair work
+          is carried out without prior customer approval after inspection.
         </p>
       </section>
 
       <section className={styles.section}>
-        <h2>6. How to Initiate a Return or Refund</h2>
+        <h2>6. How to Report an Issue</h2>
         <p>
           Email us at{' '}
           <a href={`mailto:${STORE_INFO.email}`} className={styles.helpLink}>
             {STORE_INFO.email}
           </a>{' '}
-          or call{' '}
+          or call / WhatsApp{' '}
           <a href={`tel:${STORE_INFO.phoneHref}`} className={styles.helpLink}>
             {STORE_INFO.phone}
           </a>{' '}
-          with your <strong>Order ID</strong>, reason for return, and supporting photos/video (if
-          damaged). Returns can also be dropped off directly at {STORE_INFO.address} during{' '}
-          {STORE_INFO.hours}.
+          within <strong>24 hours of delivery</strong> with your <strong>Order ID</strong>, issue
+          details, and the <strong>unboxing video</strong>. You may also visit{' '}
+          {STORE_INFO.address} ({STORE_INFO.closedDay}).
         </p>
       </section>
     </PolicyLayout>

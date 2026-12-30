@@ -15,6 +15,7 @@ export interface Product {
   low_stock_threshold: number;
   stock_status: StockStatus;
   image_url: string;
+  image_urls?: string[];
   is_featured: boolean;
   created_at: string;
   updated_at: string;

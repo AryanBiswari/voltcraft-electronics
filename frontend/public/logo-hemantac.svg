@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 76" width="340" height="76" role="img" aria-label="HemantAC Electronics Logo">
+  <defs>
+    <linearGradient id="hl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1224" />
+      <stop offset="52%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="hl-bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="hl-ac" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem mark -->
+  <g transform="translate(6,6)">
+    <path
+      d="M32 3.5 55.5 17a4.5 4.5 0 0 1 2.25 3.9v22.2a4.5 4.5 0 0 1-2.25 3.9L32 60.5 8.5 47a4.5 4.5 0 0 1-2.25-3.9V20.9A4.5 4.5 0 0 1 8.5 17Z"
+      fill="url(#hl-bg)"
+      stroke="#38bdf8"
+      stroke-opacity="0.7"
+      stroke-width="2"
+    />
+    <path d="M17.5 23.5c2.2 2.4 2.2 14.6 0 17" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M46.5 23.5c-2.2 2.4-2.2 14.6 0 17" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M21 19.5l3 2M43 19.5l-3 2M21 44.5l3-2M43 44.5l-3-2" fill="none" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" stroke-opacity="0.75" />
+    <path d="M35.2 14.5 22.8 33.8h9.1l-3.1 15.7L41.2 30.2h-9.1z" fill="url(#hl-bolt)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="84" y="42" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" fill="#090d16" letter-spacing="-0.6">
+    Hemant<tspan fill="url(#hl-ac)">AC</tspan>
+  </text>
+  <text x="86" y="60" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#475569" letter-spacing="3.8">
+    ELECTRONICS
+  </text>
+</svg>

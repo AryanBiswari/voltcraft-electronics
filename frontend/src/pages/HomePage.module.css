@@ -492,23 +492,48 @@
 }
 
 /* Marquee Ticker */
+@keyframes tickerScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .tickerWrap {
   background-color: #0b1224;
   border-bottom: 1px solid rgba(148, 163, 184, 0.12);
   padding: 12px 0;
   overflow: hidden;
   user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
 }
 
 .tickerTrack {
   display: flex;
   align-items: center;
   gap: var(--space-10);
+  padding-right: var(--space-10);
   width: max-content;
-  animation: vcMarquee 32s linear infinite;
+  will-change: transform;
+  animation: tickerScroll 26s linear infinite;
 }
 
-.tickerTrack:hover {
+.tickerWrap:hover .tickerTrack {
   animation-play-state: paused;
 }
 

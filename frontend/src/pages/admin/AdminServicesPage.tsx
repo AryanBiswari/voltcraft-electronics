@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Edit2, RefreshCw, X } from 'lucide-react';
+import { Edit2, MessageCircle, RefreshCw, X } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingState } from '../../components/common/StateViews';
+import { STORE_INFO } from '../../data/storeInfo';
 import { adminGetServices, adminUpdateService } from '../../lib/adminApi';
 import { formatCurrency } from '../../lib/format';
 import type { AdminServiceTicket } from '../../types/admin';
@@ -16,6 +17,40 @@ const REPAIR_STATUSES: RepairStatus[] = [
   'DELIVERED',
   'CANCELLED',
 ];
+
+function buildWhatsAppReadyUrl(ticket: {
+  customer_name: string;
+  customer_phone: string;
+  device_type: string;
+  brand_model: string;
+  ticket_code: string;
+  estimated_cost: number | null;
+  admin_note: string | null;
+  service_mode: string;
+}): string {
+  const digits = ticket.customer_phone.replace(/\D/g, '');
+  const phoneWithCode = digits.length === 10 ? `91${digits}` : digits;
+
+  const lines = [
+    `Hello ${ticket.customer_name} ji,`,
+    '',
+    `Good news! Your *${ticket.device_type} (${ticket.brand_model})* repair is now *READY* ✅`,
+    `Ticket ID: *${ticket.ticket_code}*`,
+    ticket.estimated_cost !== null
+      ? `Total Amount: *${formatCurrency(ticket.estimated_cost)}*`
+      : null,
+    ticket.admin_note ? `Note: ${ticket.admin_note}` : null,
+    '',
+    ticket.service_mode === 'PICKUP'
+      ? 'We will contact you shortly for delivery, or you may collect it from our shop.'
+      : 'Please visit our shop at your convenience to collect your item.',
+    `Shop: ${STORE_INFO.name}`,
+    `Address: ${STORE_INFO.shortAddress}`,
+    `Call: ${STORE_INFO.phone}`,
+  ].filter((line): line is string => line !== null);
+
+  return `https://wa.me/${phoneWithCode}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 export function AdminServicesPage() {
   const [tickets, setTickets] = useState<AdminServiceTicket[]>([]);
@@ -174,10 +209,31 @@ export function AdminServicesPage() {
                     </span>
                   </td>
                   <td>
-                    <button type="button" onClick={() => openEditor(t)} className={styles.smallBtn}>
-                      <Edit2 size={12} />
-                      <span>Update</span>
-                    </button>
+                    <div className={styles.actionsCell}>
+                      <button type="button" onClick={() => openEditor(t)} className={styles.smallBtn}>
+                        <Edit2 size={12} />
+                        <span>Update</span>
+                      </button>
+                      {t.status === 'READY' && (
+                        <a
+                          href={buildWhatsAppReadyUrl(t)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.smallBtn}
+                          style={{
+                            background: '#dcfce7',
+                            borderColor: '#86efac',
+                            color: '#15803d',
+                            fontWeight: 600,
+                            textDecoration: 'none',
+                          }}
+                          title={`Send WhatsApp ready message to ${t.customer_phone}`}
+                        >
+                          <MessageCircle size={12} />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -239,6 +295,34 @@ export function AdminServicesPage() {
               </div>
 
               <div className={styles.modalActions}>
+                {statusVal === 'READY' && (
+                  <a
+                    href={buildWhatsAppReadyUrl({
+                      customer_name: editing.customer_name,
+                      customer_phone: editing.customer_phone,
+                      device_type: editing.device_type,
+                      brand_model: editing.brand_model,
+                      ticket_code: editing.ticket_code,
+                      estimated_cost: costVal.trim() === '' ? null : Number(costVal),
+                      admin_note: noteVal.trim() || null,
+                      service_mode: editing.service_mode,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.smallBtn}
+                    style={{
+                      marginRight: 'auto',
+                      background: '#dcfce7',
+                      borderColor: '#86efac',
+                      color: '#15803d',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <MessageCircle size={13} />
+                    <span>Share on WhatsApp</span>
+                  </a>
+                )}
                 <button type="button" onClick={() => setEditing(null)} className={styles.smallBtn}>
                   Cancel
                 </button>

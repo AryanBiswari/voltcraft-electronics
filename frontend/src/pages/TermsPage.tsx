@@ -41,36 +41,32 @@ export function TermsPage() {
         <h2>3. Orders &amp; Payments</h2>
         <ul className={styles.list}>
           <li>
-            An order is considered confirmed only after successful payment verification (for online
-            orders) or confirmation by our store team.
+            An order is considered confirmed only after successful online payment verification via{' '}
+            <strong>{STORE_INFO.paymentPartner}</strong>.
           </li>
           <li>
-            Online payments are securely processed via <strong>Razorpay</strong> (UPI, cards,
-            net-banking, and supported wallets).
+            All online payments are securely processed via{' '}
+            <strong>{STORE_INFO.paymentPartner}</strong> (UPI, cards, net-banking, and supported
+            wallets). <strong>Cash on Delivery (COD)</strong> is currently not available.
           </li>
           <li>
             We reserve the right to cancel any order suspected of fraudulent activity, pricing
             errors, or incomplete/invalid delivery information. Any amount charged for such a
-            cancelled order will be refunded.
+            cancelled order will be reversed to the original payment source.
           </li>
         </ul>
       </section>
 
       <section className={styles.section}>
-        <h2>4. Warranty &amp; Repair Services</h2>
+        <h2>4. Warranty &amp; AC Repair Services</h2>
         <ul className={styles.list}>
           <li>
-            Brand-new sealed products carry their respective manufacturer warranties, which can be
-            claimed with the original invoice at authorized service centers (or with our assistance
-            where supported).
+            Applicable manufacturer warranties on brand-new parts/products can be claimed with the
+            original invoice at authorized service centers (or with our assistance where
+            supported).
           </li>
           <li>
-            For repair bookings, customers are advised to back up all important data before
-            dropping off a device. {STORE_INFO.name} is not responsible for pre-existing data loss
-            during diagnostics or hardware servicing.
-          </li>
-          <li>
-            Repair quotes are shared after inspection. No chargeable repair work is performed
+            Repair quotes are shared after inspection. No chargeable AC repair work is performed
             without customer approval.
           </li>
         </ul>

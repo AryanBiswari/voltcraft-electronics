@@ -12,12 +12,12 @@ import {
   ShoppingCart,
   Truck,
 } from 'lucide-react';
-import { ProductImage } from '../components/common/ProductImage';
 import { ProductDetailSkeleton } from '../components/common/Skeleton';
 import { ErrorState } from '../components/common/StateViews';
 import { StockBadge } from '../components/common/StockBadge';
 import { useToast } from '../components/common/Toast';
 import { ProductCard } from '../components/products/ProductCard';
+import { ProductGallery } from '../components/products/ProductGallery';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { fetchProductBySlug, fetchProducts } from '../lib/api';
@@ -168,10 +168,15 @@ export function ProductDetailPage() {
       </nav>
 
       <div className={styles.layout}>
-        <div className={styles.imageCard}>
-          <ProductImage src={product.image_url} alt={product.name} className={styles.image} loading="eager" />
-          {discount > 0 && <span className={styles.discountTag}>{discount}% OFF</span>}
-        </div>
+        <ProductGallery
+          images={
+            product.image_urls && product.image_urls.length > 0
+              ? product.image_urls
+              : [product.image_url]
+          }
+          alt={product.name}
+          discountPercent={discount}
+        />
 
         <div className={styles.detailsCard}>
           <div className={styles.topMeta}>

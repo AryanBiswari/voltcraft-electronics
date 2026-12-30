@@ -28,12 +28,9 @@ import {
 import { LiveAcModel2D } from '../components/common/LiveAcModel2D';
 import { LiveDispatchTracker2D } from '../components/common/LiveDispatchTracker2D';
 import { LiveElectronicsShowcase2D } from '../components/common/LiveElectronicsShowcase2D';
-import { ProductGridSkeleton } from '../components/common/Skeleton';
-import { EmptyState, ErrorState } from '../components/common/StateViews';
-import { ProductCard } from '../components/products/ProductCard';
-import { useWishlist } from '../context/WishlistContext';
-import { fetchCategories, fetchProducts } from '../lib/api';
-import type { CategorySummary, Product } from '../types/product';
+import { STORE_INFO } from '../data/storeInfo';
+import { fetchCategories } from '../lib/api';
+import type { CategorySummary } from '../types/product';
 import styles from './HomePage.module.css';
 
 function getCategoryIcon(name: string) {
@@ -67,30 +64,14 @@ const trustTicker = [
 ];
 
 export function HomePage() {
-  const { recent } = useWishlist();
-  const [featured, setFeatured] = useState<Product[]>([]);
   const [categories, setCategories] = useState<CategorySummary[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
-      const [productsRes, catsRes] = await Promise.all([
-        fetchProducts({ featured: true, limit: 6, sort: 'featured' }),
-        fetchCategories(),
-      ]);
-      setFeatured(productsRes.data);
+      const catsRes = await fetchCategories();
       setCategories(catsRes);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Could not load storefront data. Please verify the backend API is running.'
-      );
-    } finally {
-      setLoading(false);
+    } catch {
+      // Categories section stays hidden if API is unavailable
     }
   }, []);
 
@@ -295,75 +276,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className={styles.section}>
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <span className={styles.sectionEyebrow}>Trending Now</span>
-              <h2 className={styles.sectionTitle}>Featured Products</h2>
-              <p className={styles.sectionSub}>
-                Hand-picked upgrades, top sellers &amp; everyday essentials
-              </p>
-            </div>
-            <Link to="/products" className={styles.viewAllLink}>
-              <span>Browse all products</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          {loading ? (
-            <ProductGridSkeleton count={6} />
-          ) : error ? (
-            <ErrorState
-              title="Could not load products"
-              message={error}
-              onRetry={() => void loadData()}
-            />
-          ) : featured.length === 0 ? (
-            <EmptyState
-              title="No featured products yet"
-              message="Check back soon or browse the complete catalog."
-            />
-          ) : (
-            <div className={styles.productGrid}>
-              {featured.map((product, idx) => (
-                <div
-                  key={product.id}
-                  className="reveal"
-                  style={{ '--reveal-delay': `${Math.min(idx * 65, 360)}ms` } as CSSProperties}
-                >
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Recently Viewed Products */}
-      {recent.length > 0 && (
-        <section className={styles.sectionAlt}>
-          <div className="container">
-            <div className={styles.sectionHeader}>
-              <div>
-                <span className={styles.sectionEyebrow}>Pick up where you left off</span>
-                <h2 className={styles.sectionTitle}>Recently Viewed</h2>
-              </div>
-              <Link to="/products" className={styles.viewAllLink}>
-                <span>Explore more</span>
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-            <div className={styles.productGrid}>
-              {recent.slice(0, 4).map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Dark Flagship Repair Banner with Interactive 2D AC Model */}
       <section className={styles.section}>
         <div className="container">
@@ -429,7 +341,7 @@ export function HomePage() {
               </span>
               <div>
                 <h3 className={styles.infoTitle}>Visit Our Store</h3>
-                <p className={styles.infoText}>Shop 12, Central Market Road, New Delhi 110001</p>
+                <p className={styles.infoText}>{STORE_INFO.address}</p>
               </div>
             </div>
 
@@ -439,7 +351,12 @@ export function HomePage() {
               </span>
               <div>
                 <h3 className={styles.infoTitle}>Call for Enquiries</h3>
-                <p className={styles.infoText}>+91 98765 00000 (Sales &amp; Repair Desk)</p>
+                <p className={styles.infoText}>
+                  <a href={`tel:${STORE_INFO.phoneHref}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                    {STORE_INFO.phone}
+                  </a>{' '}
+                  (Sales &amp; Repair Desk)
+                </p>
               </div>
             </div>
 
@@ -449,7 +366,9 @@ export function HomePage() {
               </span>
               <div>
                 <h3 className={styles.infoTitle}>Opening Hours</h3>
-                <p className={styles.infoText}>Mon–Sat: 10:00 AM – 8:30 PM · Sun: Closed</p>
+                <p className={styles.infoText}>
+                  {STORE_INFO.hours} · {STORE_INFO.closedDay}
+                </p>
               </div>
             </div>
           </div>

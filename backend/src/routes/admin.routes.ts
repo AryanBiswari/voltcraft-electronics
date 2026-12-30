@@ -1,4 +1,6 @@
 import crypto from 'crypto';
+import fs from 'fs/promises';
+import path from 'path';
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -58,6 +60,19 @@ const createProductSchema = z.object({
       (url) => /^https?:\/\//i.test(url),
       'Image URL must use http:// or https://'
     ),
+  image_urls: z
+    .array(
+      z
+        .string()
+        .trim()
+        .url('Enter a valid image URL')
+        .refine(
+          (url) => /^https?:\/\//i.test(url),
+          'Image URL must use http:// or https://'
+        )
+    )
+    .max(10)
+    .default([]),
   is_featured: z.boolean().default(false),
   is_active: z.boolean().default(true),
 });
@@ -272,6 +287,61 @@ router.get('/dashboard', async (_req, res, next) => {
 });
 
 // ============================================================
+// Product Image Upload (Base64 Data URL -> /uploads/products/*)
+// ============================================================
+
+const ALLOWED_IMAGE_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+};
+
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+
+router.post('/upload-image', async (req, res, next) => {
+  try {
+    const schema = z.object({
+      dataUrl: z.string().min(20, 'Invalid image data'),
+    });
+    const { dataUrl } = schema.parse(req.body);
+
+    const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl);
+    if (!match) {
+      throw new AppError('Please upload a valid JPG, PNG, WebP, or GIF image.', 400, 'INVALID_IMAGE');
+    }
+
+    const mime = match[1].toLowerCase();
+    const ext = ALLOWED_IMAGE_EXT[mime];
+    if (!ext) {
+      throw new AppError('Only JPG, PNG, WebP, and GIF images are supported.', 400, 'UNSUPPORTED_IMAGE_TYPE');
+    }
+
+    const buffer = Buffer.from(match[2], 'base64');
+    if (buffer.length === 0 || buffer.length > MAX_UPLOAD_BYTES) {
+      throw new AppError('Image must be smaller than 5 MB.', 400, 'IMAGE_TOO_LARGE');
+    }
+
+    const uploadDir = path.resolve(process.cwd(), 'uploads', 'products');
+    await fs.mkdir(uploadDir, { recursive: true });
+
+    const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}.${ext}`;
+    await fs.writeFile(path.join(uploadDir, filename), buffer);
+
+    const host = req.get('host') || `localhost:${env.PORT}`;
+    const url = `${req.protocol}://${host}/uploads/products/${filename}`;
+
+    res.status(201).json({
+      success: true,
+      data: { url, filename },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
 // Products & Stock CRUD
 // ============================================================
 
@@ -350,9 +420,9 @@ router.post('/products', async (req, res, next) => {
     }>(
       `INSERT INTO products (
          name, slug, category, brand, sku, description, specs,
-         price, mrp, stock_qty, low_stock_threshold, image_url, is_featured, is_active
+         price, mrp, stock_qty, low_stock_threshold, image_url, image_urls, is_featured, is_active
        )
-       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,$12,$13,$14)
+       VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10,$11,$12,$13::jsonb,$14,$15)
        RETURNING *`,
       [
         data.name,
@@ -367,6 +437,7 @@ router.post('/products', async (req, res, next) => {
         data.stock_qty,
         data.low_stock_threshold,
         data.image_url,
+        JSON.stringify(data.image_urls),
         data.is_featured,
         data.is_active,
       ]
@@ -413,6 +484,7 @@ router.patch('/products/:id', async (req, res, next) => {
     if (data.stock_qty !== undefined) addField('stock_qty', data.stock_qty);
     if (data.low_stock_threshold !== undefined) addField('low_stock_threshold', data.low_stock_threshold);
     if (data.image_url !== undefined) addField('image_url', data.image_url);
+    if (data.image_urls !== undefined) addField('image_urls', JSON.stringify(data.image_urls), '::jsonb');
     if (data.is_featured !== undefined) addField('is_featured', data.is_featured);
     if (data.is_active !== undefined) addField('is_active', data.is_active);
 

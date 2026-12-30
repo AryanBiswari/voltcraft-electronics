@@ -87,6 +87,27 @@ export async function adminUpdateProduct(
   return res.data;
 }
 
+export async function adminUploadImage(file: File): Promise<string> {
+  const dataUrl = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') resolve(reader.result);
+      else reject(new Error('Could not read selected image.'));
+    };
+    reader.onerror = () => reject(new Error('Could not read selected image.'));
+    reader.readAsDataURL(file);
+  });
+
+  const res = await adminRequest<{ success: true; data: { url: string; filename: string } }>(
+    '/upload-image',
+    {
+      method: 'POST',
+      body: JSON.stringify({ dataUrl }),
+    }
+  );
+  return res.data.url;
+}
+
 export async function adminDeleteProduct(id: string): Promise<void> {
   await adminRequest(`/products/${id}`, { method: 'DELETE' });
 }

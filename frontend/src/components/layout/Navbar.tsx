@@ -14,7 +14,6 @@ import {
   User,
   Wrench,
   X,
-  Zap,
 } from 'lucide-react';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { useAuth } from '../../context/AuthContext';
@@ -108,9 +107,13 @@ export function Navbar({ onOpenSearch }: { onOpenSearch?: () => void }) {
         <div className={`container ${styles.inner}`}>
           <div className={`${styles.island} ${scrolled ? styles.islandScrolled : ''}`}>
             <Link to="/" className={styles.brand} onClick={closeMenu}>
-              <span className={styles.brandIcon} aria-hidden="true">
-                <Zap size={19} strokeWidth={2.5} />
-              </span>
+              <img
+                src="/favicon.svg"
+                alt="HemantAC Electronics"
+                width={36}
+                height={36}
+                style={{ display: 'block', flexShrink: 0 }}
+              />
               <span className={styles.brandText}>
                 <span className={styles.brandName}>HemantAC</span>
                 <span className={styles.brandSub}>Electronics</span>
